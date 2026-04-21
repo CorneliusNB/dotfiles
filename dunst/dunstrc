@@ -1,0 +1,49 @@
+[global]
+    # Font and typography
+    font = JetBrainsMono Nerd Font 10
+    
+    # Base00 Dark background, Base05 text
+    background = "#181818"
+    foreground = "#d8d8d8"
+
+    # Dimensions and positioning
+    width = 300
+    height = 200
+    offset = 16x16
+    origin = top-right
+
+    # Padding
+    padding = 16
+    horizontal_padding = 16
+    text_icon_padding = 16
+
+    # 2bwm Aesthetic (Sharp corners, solid 2px inner border)
+    corner_radius = 0
+    frame_width = 2
+    
+    # General behavior
+    markup = full
+    format = "<b>%s</b>\n%b"
+    word_wrap = yes
+    
+    # Set to 0 to disable timeouts for testing
+    timeout = 5
+
+[urgency_low]
+    background = "#181818"
+    foreground = "#d8d8d8"
+    # Base02 Grey for low priority
+    frame_color = "#383838" 
+
+[urgency_normal]
+    background = "#181818"
+    foreground = "#d8d8d8"
+    # Base0D Blue for standard notifications
+    frame_color = "#7cafc2" 
+
+[urgency_critical]
+    background = "#181818"
+    foreground = "#d8d8d8"
+    # Base08 Red for critical alerts
+    frame_color = "#ab4642" 
+    timeout = 0

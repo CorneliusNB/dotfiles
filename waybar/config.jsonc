@@ -1,0 +1,65 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 40, 
+    "margin-bottom": 16,
+    "margin-left": 16,
+    "margin-right": 1104, 
+    "spacing": 8,
+    
+    "modules-left": [
+        "clock",
+        "wireplumber",
+        "battery",
+        "group/tray"
+    ],
+    "modules-right": [
+        "niri/workspaces"
+    ],
+
+    // Modules
+    "niri/workspaces": {
+        "format": "{icon}"
+    },
+    "group/tray": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "transition-left-to-right": true,
+            "click-to-reveal": true
+        },
+        "modules": [
+            "custom/arrow",
+            "tray"
+        ]
+    },
+    "custom/arrow": {
+        "format": "", 
+        "tooltip": false
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 8
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "<span color='#a1b56c'>{icon}</span>  {capacity}%",
+        "format-charging": "<span color='#a1b56c'></span>  {capacity}%",
+        "format-plugged": "<span color='#a1b56c'></span>  {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "wireplumber": {
+        "format": "<span color='#a1b56c'>{icon}</span>  {volume}%",
+        "format-muted": "<span color='#ab4642'>  Mute</span>",
+        "format-icons": ["", "", ""],
+        "on-click": "pavucontrol"
+    },
+    "clock": {
+        "interval": 1,
+        "format": "<span color='#7cafc2'></span>  {:%H:%M:%S}",
+        "tooltip-format": "{:%A, %B %d, %Y}"
+    }
+}

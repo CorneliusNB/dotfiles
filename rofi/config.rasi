@@ -1,0 +1,93 @@
+/* ~/.config/rofi/config.rasi */
+
+configuration {
+    font: "JetBrains Mono 12";
+    show-icons: true;
+    display-drun: "Run:";
+    drun-display-format: "{name}";
+    disable-history: false;
+}
+
+@theme "/dev/null"
+
+* {
+    /* Base16 Default Dark Palette */
+    bg: #181818;
+    bg-alt: #282828;
+    bg-selected: #383838;
+    fg: #d8d8d8;
+    fg-dim: #585858;
+    accent: #7cafc2;
+    urgent: #ab4642;
+
+    /* Global properties */
+    background-color: @bg;
+    text-color: @fg;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    width: 35%;
+    border: 4px;
+    border-color: @bg;
+    background-color: @bg;
+}
+
+mainbox {
+    background-color: @bg;
+    children: [inputbar, listview];
+    border: 1px;
+    border-color: @accent;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @bg-alt;
+    padding: 12px;
+}
+
+prompt {
+    background-color: @bg-alt;
+    text-color: @accent;
+    padding: 0 12px 0 0;
+}
+
+entry {
+    background-color: @bg-alt;
+    text-color: @fg;
+    placeholder: "Search applications...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    background-color: @bg;
+    columns: 1;
+    lines: 7;
+    padding: 8px 0;
+}
+
+element {
+    padding: 10px 12px;
+    background-color: @bg;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color: @accent;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-icon {
+    background-color: inherit;
+    padding: 0 12px 0 0;
+    size: 1.5em;
+}
