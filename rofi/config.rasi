@@ -1,27 +1,24 @@
-/* ~/.config/rofi/config.rasi */
-
+@theme "/dev/null"
 configuration {
     font: "JetBrains Mono 12";
     show-icons: true;
-    display-drun: "Run:";
+    icon-theme: "Papirus-Dark"; /* this is the new line */
+    display-drun: "Search";
     drun-display-format: "{name}";
     disable-history: false;
 }
-
-@theme "/dev/null"
-
 * {
-    /* Base16 Default Dark Palette */
-    bg: #181818;
-    bg-alt: #282828;
-    bg-selected: #383838;
+    /* Base16 Default Dark Palette with 0.8 Opacity */
+    bg: #181818cc;
+    bg-alt: #282828cc;
+    bg-selected: #383838cc;
     fg: #d8d8d8;
     fg-dim: #585858;
     accent: #7cafc2;
     urgent: #ab4642;
 
     /* Global properties */
-    background-color: @bg;
+    background-color: transparent; /* Prevents transparency stacking */
     text-color: @fg;
     border: 0;
     margin: 0;
@@ -30,49 +27,58 @@ configuration {
 }
 
 window {
-    width: 35%;
-    border: 4px;
-    border-color: @bg;
+    /* Make it cover the whole screen */
+    fullscreen: true; 
     background-color: @bg;
+    
+    /* Adds empty space around the edges so the grid is centered */
+    padding: 10% 15%; 
 }
 
 mainbox {
-    background-color: @bg;
     children: [inputbar, listview];
-    border: 1px;
-    border-color: @accent;
+    spacing: 5%;
 }
 
 inputbar {
     children: [prompt, entry];
     background-color: @bg-alt;
-    padding: 12px;
+    border-radius: 12px;
+    padding: 15px;
+    
+    /* Squeezes the search bar so it doesn't stretch across the whole screen */
+    margin: 0 25% 0 25%; 
 }
 
 prompt {
-    background-color: @bg-alt;
     text-color: @accent;
-    padding: 0 12px 0 0;
+    padding: 0 15px 0 5px;
 }
 
 entry {
-    background-color: @bg-alt;
-    text-color: @fg;
     placeholder: "Search applications...";
     placeholder-color: @fg-dim;
 }
 
 listview {
-    background-color: @bg;
-    columns: 1;
-    lines: 7;
-    padding: 8px 0;
+    /* your existing settings */
+    columns: 6;
+    lines: 4;
+    spacing: 2%;
+    fixed-columns: true;
+    fixed-height: true;
+    scrollbar: false;
+
+    /* add these two magic lines */
+    flow: horizontal; 
+    dynamic: false;   
 }
 
 element {
-    padding: 10px 12px;
-    background-color: @bg;
-    text-color: @fg;
+    /* Stacks the icon above the text */
+    orientation: vertical; 
+    padding: 2% 0;
+    border-radius: 16px;
 }
 
 element selected {
@@ -80,14 +86,13 @@ element selected {
     text-color: @accent;
 }
 
-element-text {
-    background-color: inherit;
-    text-color: inherit;
-    vertical-align: 0.5;
+element-icon {
+    /* Big macOS style icons */
+    size: 4em; 
+    horizontal-align: 0.5;
+    padding: 0 0 10px 0;
 }
 
-element-icon {
-    background-color: inherit;
-    padding: 0 12px 0 0;
-    size: 1.5em;
+element-text {
+    horizontal-align: 0.5;
 }

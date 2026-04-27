@@ -2,8 +2,8 @@
     # Font and typography
     font = JetBrainsMono Nerd Font 10
     
-    # Base00 Dark background, Base05 text
-    background = "#181818"
+    # Base00 Dark background with 80% opacity, Base05 text
+    background = "#181818cc"
     foreground = "#d8d8d8"
 
     # Dimensions and positioning
@@ -17,9 +17,9 @@
     horizontal_padding = 16
     text_icon_padding = 16
 
-    # 2bwm Aesthetic (Sharp corners, solid 2px inner border)
-    corner_radius = 0
-    frame_width = 2
+    # 12px rounded corners and 0px border
+    corner_radius = 12
+    frame_width = 0
     
     # General behavior
     markup = full
@@ -30,20 +30,14 @@
     timeout = 5
 
 [urgency_low]
-    background = "#181818"
+    background = "#181818cc"
     foreground = "#d8d8d8"
-    # Base02 Grey for low priority
-    frame_color = "#383838" 
 
 [urgency_normal]
-    background = "#181818"
+    background = "#181818cc"
     foreground = "#d8d8d8"
-    # Base0D Blue for standard notifications
-    frame_color = "#7cafc2" 
 
 [urgency_critical]
-    background = "#181818"
+    background = "#181818cc"
     foreground = "#d8d8d8"
-    # Base08 Red for critical alerts
-    frame_color = "#ab4642" 
     timeout = 0

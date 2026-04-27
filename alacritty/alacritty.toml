@@ -37,9 +37,11 @@ cyan = '0xa16946'
 white = '0xf8f8f8'
 
 [window]
-padding.x = 10
-padding.y = 10
+padding.x = 15
+padding.y = 15
 dynamic_padding = false
+opacity = 0.8
+
 
 [font]
 size = 10

@@ -1,0 +1,17 @@
+inherits = "base16_default_dark" 
+
+# main text background
+"ui.background" = {} 
+
+# the empty gutter space next to the numbers
+"ui.gutter" = {} 
+
+# the normal line numbers (using the dim gray from your base16 palette)
+"ui.linenr" = { fg = "#585858" } 
+
+# the highlighted active line number (using your main foreground color)
+"ui.linenr.selected" = { fg = "#d8d8d8" } 
+
+# optional: make the statusline at the bottom transparent too
+"ui.statusline" = { fg = "#d8d8d8" }
+"ui.statusline.inactive" = { fg = "#585858" }
